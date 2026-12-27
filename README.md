@@ -1,5 +1,5 @@
 # 8bitfans
 
-Web de 8bitfans.com: la casa de los 8 bits. Catálogo NES con resúmenes, Sailmaniac y tienda de arte propio y homebrew.
+PAL NES box art catalogue, Sailmaniac and original art. Live at https://8bitfans.com
 
-Servida con GitHub Pages en https://8bitfans.com
+Static site served by GitHub Pages. Catalogue data in catalog.json, covers in assets/covers.
