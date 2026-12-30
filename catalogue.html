@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The 8bitfans archive room: 412 PAL NES titles with current loose prices and box art where held.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/logo-icon.png">
+<title>The archive room · 8bitfans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="rainbow"></div>
+<div class="masthead"><div class="wrap">
+    <a class="masthead-logo" href="index.html" aria-label="8bitfans, home"><img src="assets/logo-header.png" alt="8bitfans: LOAD &quot;&quot; Program: 8bitfans, with the custom Mega Man and Sinclair rainbow"></a>
+  </div></div>
+<header class="site">
+  <div class="wrap header-in">
+    <nav class="main">
+      <a href="index.html#latest">Latest</a>
+      <a href="index.html#galleries">Galleries</a>
+      <a href="index.html#sailmaniac">Sailmaniac</a>
+      <a href="catalogue.html">Archive room</a>
+      <a href="index.html#about">About</a>
+      <a class="x" href="https://x.com/8bitfans">X · @8bitfans</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <p class="kicker">THE ARCHIVE ROOM</p>
+    <h2>412 PAL titles, kept for reference</h2>
+    <p class="sub">The reference catalogue behind the museum: every PAL NES release we track, with a current loose-cartridge price in euros and original box art where we hold it. The exhibits in the <a href="index.html#galleries">galleries</a> are where individual pieces get their story.</p>
+    <div class="tools">
+      <label class="search"><span class="mono" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search 412 titles: Mario, Probotector, Kirby…" autocomplete="off"></label>
+      <select id="sort" aria-label="Sort catalogue">
+        <option value="az">A to Z</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="price-asc">Price, low to high</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="more-btn" id="more" type="button">Show more</button>
+  </div>
+</section>
+</main>
+<div class="stripes"></div>
+<footer>
+  <div class="wrap cols">
+    <span class="zx">8bitfans · LOAD "" Program: 8bitfans</span>
+    <span><a href="index.html#latest">Latest</a> · <a href="index.html#galleries">Galleries</a> · <a href="https://x.com/8bitfans">X</a></span>
+    <span>Box art shown for documentation. Prices are loose-cartridge market references in euros.</span>
+  </div>
+</footer>
+<script>
+var ALL=[],shown=0,PAGE=60;
+var grid=document.getElementById('grid'),count=document.getElementById('count'),more=document.getElementById('more');
+function fmt(eur){return eur?('€'+eur.toFixed(2).replace('.',',')):'price n/a'}
+function card(c){
+  var img=c.img?'<img loading="lazy" src="'+c.img+'" alt="'+c.t.replace(/"/g,'')+' box art">':'<div class="nocover">NO COVER<br>ON FILE</div>';
+  return '<article class="card">'+img+'<div class="body"><h3>'+c.t+'</h3><p class="price'+(c.eur?'':' none')+'">'+fmt(c.eur)+' loose</p></div></article>';
+}
+function current(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var sort=document.getElementById('sort').value;
+  var list=ALL.filter(function(c){return !q||c.t.toLowerCase().indexOf(q)>-1});
+  if(sort==='price-desc')list.sort(function(a,b){return (b.eur||0)-(a.eur||0)});
+  else if(sort==='price-asc')list.sort(function(a,b){return (a.eur||99999)-(b.eur||99999)});
+  else list.sort(function(a,b){return a.t.localeCompare(b.t)});
+  return list;
+}
+function render(reset){
+  var list=current();
+  if(reset)shown=0;
+  shown=Math.min(shown+PAGE,list.length);
+  grid.innerHTML=list.slice(0,shown).map(card).join('')||'<p class="sub">No titles match that search.</p>';
+  count.textContent=list.length+' titles';
+  more.style.display=shown<list.length?'block':'none';
+  more.textContent='Show more ('+(list.length-shown)+' remaining)';
+}
+more.addEventListener('click',function(){render(false)});
+document.getElementById('q').addEventListener('input',function(){render(true)});
+document.getElementById('sort').addEventListener('change',function(){render(true)});
+fetch('catalog.json').then(function(r){return r.json()}).then(function(d){ALL=d;render(true)});
+</script>
+</body>
+</html>

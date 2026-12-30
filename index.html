@@ -3,197 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="8bitfans: a PAL NES box art catalogue with current loose prices, the original browser game Sailmaniac, and prints of original and licensed homebrew art. LOAD &quot;&quot; Program: 8bitfans">
+<meta name="description" content="8bitfans: PAL NES, ZX Spectrum, homebrew and original art. LOAD &quot;&quot; Program: 8bitfans">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="assets/logo-icon.png">
-<title>8bitfans: PAL NES box art catalogue, Sailmaniac and original art</title>
+<title>8bitfans</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-@font-face{font-family:"ZX Spectrum";src:url("assets/sinclair_zx_spectrum_es.ttf") format("truetype");font-display:swap}
-:root{
-  --bg:#050505;--panel:#0e0e10;--panel2:#141417;--line:#232328;--ink:#f4f4f0;--soft:#b9b9c0;--faint:#7d7d88;
-  --cyan:#19e3e3;--cyan-soft:#9ff5f0;--blue:#0057ff;--red:#e60012;--yellow:#ffe600;--green:#00c853;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p,ul,figure{margin:0}
-ul{padding:0;list-style:none}
-a{color:var(--cyan-soft)}
-img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.zx{font-family:"ZX Spectrum","IBM Plex Mono",monospace;letter-spacing:.02em}
-.mono{font-family:"IBM Plex Mono",monospace}
-.rainbow{height:6px;background:linear-gradient(90deg,var(--red) 0 25%,var(--yellow) 25% 50%,var(--green) 50% 75%,var(--blue) 75% 100%)}
-.stripes{height:10px;background:repeating-linear-gradient(90deg,var(--blue) 0 34px,var(--cyan) 34px 68px,var(--blue) 68px 84px,var(--cyan-soft) 84px 150px)}
-header.site{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header-in{display:flex;align-items:center;gap:26px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand img{width:40px;height:40px;image-rendering:pixelated}
-.brand .name{font-family:"ZX Spectrum",monospace;font-size:1.35rem;line-height:1}
-.brand .name b{color:var(--cyan)}
-nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav.main a{color:var(--soft);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:6px}
-nav.main a:hover{color:var(--ink);background:var(--panel2)}
-nav.main a.x{color:var(--cyan-soft)}
-.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 48px}
-.load{font-family:"ZX Spectrum",monospace;color:var(--cyan-soft);font-size:1.05rem;margin-bottom:18px}
-.load .cursor{display:inline-block;width:.62em;height:1em;background:var(--cyan);vertical-align:-.12em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-h1{font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.02;font-weight:900;letter-spacing:-.02em}
-h1 .c{color:var(--cyan)}
-.lede{margin-top:20px;font-size:1.13rem;color:var(--soft);max-width:34em}
-.lede b{color:var(--ink)}
-.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:8px;font-size:1rem}
-.btn.primary{background:var(--cyan);color:#00282b}
-.btn.primary:hover{background:var(--cyan-soft)}
-.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
-.btn.ghost:hover{border-color:var(--cyan)}
-.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
-.stat .n{font-family:"ZX Spectrum",monospace;font-size:1.7rem;color:var(--cyan)}
-.stat .l{color:var(--faint);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transform:rotate(1.2deg)}
-.wall img{width:100%;aspect-ratio:300/430;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:var(--panel2)}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.kicker{font-family:"ZX Spectrum",monospace;color:var(--cyan);font-size:1rem;margin-bottom:10px}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.015em;line-height:1.08}
-.sub{color:var(--soft);margin-top:12px;max-width:46em}
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:210px;gap:16px;overflow-x:auto;padding:28px 2px 14px;scroll-snap-type:x mandatory}
-.shelf::-webkit-scrollbar{height:8px}.shelf::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
-.pick{scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.pick img{width:100%;aspect-ratio:300/430;object-fit:cover;background:var(--panel2)}
-.pick .body{padding:14px}
-.pick h3{font-size:1rem;line-height:1.25}
-.pick .meta{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--cyan-soft);margin:6px 0 8px}
-.pick p{font-size:.9rem;color:var(--soft)}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px;align-items:center}
-.search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 14px}
-.search:focus-within{border-color:var(--cyan)}
-.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;padding:14px 0;min-width:0}
-select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:13px 12px;font:inherit;font-weight:600}
-.count{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:.9rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.card:hover{border-color:var(--cyan)}
-.card img,.card .nocover{width:100%;aspect-ratio:300/430;object-fit:cover;background:var(--panel2)}
-.card .nocover{display:flex;align-items:center;justify-content:center;font-family:"ZX Spectrum",monospace;color:var(--faint);text-align:center;padding:12px}
-.card .body{padding:11px 12px 13px}
-.card h3{font-size:.92rem;line-height:1.3}
-.card .price{font-family:"IBM Plex Mono",monospace;color:var(--cyan-soft);font-size:.85rem;margin-top:5px}
-.card .price.none{color:var(--faint)}
-.more{display:block;margin:30px auto 0;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:800;padding:14px 26px;border-radius:8px;cursor:pointer}
-.more:hover{border-color:var(--cyan)}
-.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
-.boxart{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
-.boxart img{width:100%}
-.feats{margin-top:22px;display:grid;gap:10px}
-.feats li{padding-left:26px;position:relative;color:var(--soft)}
-.feats li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;background:linear-gradient(90deg,var(--blue) 50%,var(--cyan) 50%)}
-.feats b{color:var(--ink)}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:30px}
-.product{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
-.product .body{padding:16px}
-.product h3{font-size:1.05rem}
-.product p{color:var(--soft);font-size:.93rem;margin-top:6px}
-.product .tag{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--cyan-soft);text-transform:uppercase;letter-spacing:.08em}
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:start}
-.about-grid p{color:var(--soft);margin-top:14px;max-width:44em}
-.about-grid p b{color:var(--ink)}
-.logo-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center}
-.logo-card img{margin:0 auto;image-rendering:pixelated}
-.logo-card .cap{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:.82rem;margin-top:14px}
-footer{padding:40px 0 54px;color:var(--faint);font-size:.92rem}
-footer .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:var(--soft);text-decoration:none;font-weight:600}
-footer a:hover{color:var(--cyan-soft)}
-@media (max-width:860px){
-  .hero-grid,.split,.about-grid{grid-template-columns:1fr}
-  .wall{grid-template-columns:repeat(4,1fr);transform:none}
-  nav.main{margin-left:0}
-  section{padding:48px 0}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="rainbow"></div>
+<div class="masthead"><div class="wrap">
+    <a class="masthead-logo" href="index.html" aria-label="8bitfans, home"><img src="assets/logo-header.png" alt="8bitfans: LOAD &quot;&quot; Program: 8bitfans, with the custom Mega Man and Sinclair rainbow"></a>
+  </div></div>
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="#top"><img src="assets/logo-icon.png" alt="8bitfans logo"><span class="name">8<b>bit</b>fans</span></a>
     <nav class="main">
-      <a href="#catalogue">Catalogue</a>
-      <a href="#sailmaniac">Sailmaniac</a>
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
+      <a href="index.html#latest">Latest</a>
+      <a href="index.html#galleries">Galleries</a>
+      <a href="index.html#sailmaniac">Sailmaniac</a>
+      <a href="catalogue.html">Archive room</a>
+      <a href="index.html#about">About</a>
       <a class="x" href="https://x.com/8bitfans">X · @8bitfans</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="load">LOAD ""<br>Program: 8bitfans <span class="cursor"></span></p>
-      <h1>The 8-bit era,<br><span class="c">catalogued.</span></h1>
-      <p class="lede"><b>412 PAL NES games</b> with their original box art and current loose prices, an original browser game built from scratch, and prints of original and licensed homebrew art. No ROMs, no filler: the archive, the game and the shop.</p>
-      <div class="cta">
-        <a class="btn primary" href="#catalogue">Browse the catalogue</a>
-        <a class="btn ghost" href="https://kr0n7.github.io/sail/">Play Sailmaniac</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="n">412</div><div class="l">PAL titles</div></div>
-        <div class="stat"><div class="n">685</div><div class="l">Covers archived</div></div>
-        <div class="stat"><div class="n">1</div><div class="l">Original game</div></div>
-      </div>
-    </div>
-    <div class="wall" aria-hidden="true">
-      <img src="assets/covers/super-mario-bros-3.webp" alt="">
-      <img src="assets/covers/legend-of-zelda.webp" alt="">
-      <img src="assets/covers/metroid.webp" alt="">
-      <img src="assets/covers/castlevania.webp" alt="">
-      <img src="assets/covers/mega-man-2.webp" alt="">
-      <img src="assets/covers/probotector.webp" alt="">
-      <img src="assets/covers/tetris.webp" alt="">
-      <img src="assets/covers/duck-tales.webp" alt="">
-      <img src="assets/covers/battletoads.webp" alt="">
-      <img src="assets/covers/bubble-bobble.webp" alt="">
-      <img src="assets/covers/shadow-warriors.webp" alt="">
-      <img src="assets/covers/kirby-s-adventure.webp" alt="">
-    </div>
-  </div>
-  <div class="stripes"></div>
-</div>
-
+<main>
+<h1 class="visually-hidden">8bitfans</h1>
 <section id="featured">
-  <div class="wrap">
-    <p class="kicker">EDITOR'S SHELF</p>
-    <h2>Sixteen cartridges that built the NES</h2>
-    <p class="sub">The essentials, under their PAL names: in Europe Contra was Probotector and Ninja Gaiden was Shadow Warriors. Same games, different boxes, and the boxes are the point of this archive.</p>
-    <div class="shelf" id="shelf"></div>
+  <div class="wrap feature">
+    <div>
+      <span class="plaque">Exhibit 001 · Gallery 01, PAL NES</span>
+      <h2>Europe played a different NES</h2>
+      <p class="body">The same cartridge could arrive here with a new name, new heroes and a different box. Contra became Probotector, its commandos rebuilt as robots, and Ninja Gaiden answered to Shadow Warriors. This museum starts with the European versions, because those are the ones that sat on our shelves.</p>
+      <a class="read" href="posts/europe-played-a-different-nes.html">Read the piece</a>
+    </div>
+    <a class="art" href="posts/europe-played-a-different-nes.html"><img src="assets/posts/probotector-post.jpg" alt="Probotector, PAL NES box art from 1990, presented as an 8bitfans exhibit"></a>
   </div>
 </section>
 
-<section id="catalogue">
+<section id="latest">
   <div class="wrap">
-    <p class="kicker">PAL NES CATALOGUE</p>
-    <h2>Every PAL release, box art and loose price</h2>
-    <p class="sub">412 titles released for the European NES, with original cover art and a current loose-cartridge price in euros. Search by title, or sort by price to see where the market has gone.</p>
-    <div class="tools">
-      <label class="search"><span class="mono" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search 412 titles: Mario, Probotector, Kirby…" autocomplete="off"></label>
-      <select id="sort" aria-label="Sort catalogue">
-        <option value="az">A to Z</option>
-        <option value="price-desc">Price, high to low</option>
-        <option value="price-asc">Price, low to high</option>
-      </select>
-      <span class="count" id="count"></span>
+    <p class="kicker">LATEST ADDITIONS</p>
+    <h2>New to the museum</h2>
+    <p class="sub">Every addition gets its own page, so it can be read, shared and found again. Filter by gallery, or just walk the rooms in order.</p>
+    <div class="filters" role="group" aria-label="Filter by gallery">
+      <button type="button" data-filter="all" aria-pressed="true">All galleries</button>
+      <button type="button" data-filter="pal-nes" aria-pressed="false">PAL NES</button>
+      <button type="button" data-filter="spectrum" aria-pressed="false">ZX Spectrum</button>
+      <button type="button" data-filter="homebrew" aria-pressed="false">Homebrew</button>
+      <button type="button" data-filter="objects" aria-pressed="false">Art and objects</button>
     </div>
-    <div class="grid" id="grid"></div>
-    <button class="more" id="more" type="button">Show more</button>
+    <div class="posts" id="posts">
+      <article class="post" data-gallery="pal-nes">
+        <a class="thumb" href="posts/kirbys-adventure-1993.html"><img src="assets/posts/kirby-post.jpg" alt="Kirby's Adventure, PAL NES box art from 1993" loading="lazy"></a>
+        <div class="body">
+          <p class="meta">Exhibit 002 · PAL NES</p>
+          <h3><a href="posts/kirbys-adventure-1993.html">Kirby learned to copy in 1993</a></h3>
+          <p>Kirby's Adventure arrived late in the NES life and still found something new for the machine to do: swallow an enemy, keep its power, and redraw Dream Land around it.</p>
+          <a class="more" href="posts/kirbys-adventure-1993.html">Read the piece →</a>
+        </div>
+      </article>
+      <article class="post" data-gallery="spectrum">
+        <a class="thumb" href="posts/load-program-8bitfans.html"><img src="assets/posts/load-8.png" alt="The original 8bitfans design with ZX Spectrum loading stripes" loading="lazy"></a>
+        <div class="body">
+          <p class="meta">Exhibit 003 · ZX Spectrum</p>
+          <h3><a href="posts/load-program-8bitfans.html">LOAD "": where the 8 comes from</a></h3>
+          <p>The 8bitfans mark predates this site by years. Its stripes are the border of a Spectrum loading from tape, and its rainbow is Sinclair's. This is the piece the museum is named after.</p>
+          <a class="more" href="posts/load-program-8bitfans.html">Read the piece →</a>
+        </div>
+      </article>
+      <article class="post" data-gallery="homebrew">
+        <a class="thumb" href="posts/sailmaniac-lateen-sail.html"><img src="assets/sailmaniac-box.webp" alt="Sailmaniac cover art in the style of an 8-bit black box" loading="lazy"></a>
+        <div class="body">
+          <p class="meta">Exhibit 004 · Homebrew</p>
+          <h3><a href="posts/sailmaniac-lateen-sail.html">Sailmaniac: a regatta in a black box</a></h3>
+          <p>A museum of old games should also make room for a new one. Sailmaniac races lateen sails on the Mar Menor, free in the browser, and ships in small, honest updates.</p>
+          <a class="more" href="posts/sailmaniac-lateen-sail.html">Read the piece →</a>
+        </div>
+      </article>
+      <article class="post" data-gallery="objects">
+        <a class="thumb" href="posts/loading-stripes-tee.html"><img src="assets/tee-mockup.jpg" alt="8bitfans loading stripes t-shirt" loading="lazy"></a>
+        <div class="body">
+          <p class="meta">Exhibit 005 · Art and objects</p>
+          <h3><a href="posts/loading-stripes-tee.html">The shirt that came before the site</a></h3>
+          <p>Before there was a museum there was a t-shirt: the original 2018 design, kept in a drawer while the collection grew around it. Original art only in this room, never borrowed covers.</p>
+          <a class="more" href="posts/loading-stripes-tee.html">Read the piece →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galleries">
+  <div class="wrap">
+    <p class="kicker">THE GALLERIES</p>
+    <h2>Four rooms, growing slowly</h2>
+    <p class="sub">A piece belongs to one room. Rooms grow when there is something worth putting in them, not to fill a schedule.</p>
+    <div class="galleries">
+      <a class="gallery" href="#latest" data-goto="pal-nes">
+        <p class="no">GALLERY 01</p><h3>PAL NES</h3>
+        <p>The European library as Europe met it: PAL names, PAL boxes, and the stories behind the differences.</p>
+        <p class="count">Exhibits 001 to 002</p>
+      </a>
+      <a class="gallery" href="#latest" data-goto="spectrum">
+        <p class="no">GALLERY 02</p><h3>ZX Spectrum</h3>
+        <p>Tape loading, border stripes and the machine behind the 8bitfans name.</p>
+        <p class="count">Exhibit 003</p>
+      </a>
+      <a class="gallery" href="#latest" data-goto="homebrew">
+        <p class="no">GALLERY 03</p><h3>Homebrew</h3>
+        <p>New games in the old language, starting with our own Sailmaniac and its updates.</p>
+        <p class="count">Exhibit 004</p>
+      </a>
+      <a class="gallery" href="#latest" data-goto="objects">
+        <p class="no">GALLERY 04</p><h3>Art and objects</h3>
+        <p>Prints, shirts and physical pieces. Only original and licensed work is ever sold.</p>
+        <p class="count">Exhibit 005</p>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -201,54 +131,39 @@ footer a:hover{color:var(--cyan-soft)}
   <div class="wrap split">
     <figure class="boxart"><img src="assets/sailmaniac-box.webp" alt="Sailmaniac black box cover art"></figure>
     <div>
-      <p class="kicker">ORIGINAL GAME</p>
+      <p class="kicker">GALLERY 03 · HOMEBREW, PLAYABLE</p>
       <h2>Sailmaniac: lateen sail racing, in your browser</h2>
-      <p class="sub">A regatta game about the lateen sail of the Mar Menor, built from scratch and playable free in the browser. Read the wind, trim the sail, and beat the fleet around the marks. New boats and rivals arrive in small, honest updates.</p>
-      <ul class="feats">
-        <li><b>Real sailing, simplified:</b> wind shifts, sail trim and right of way decide races.</li>
-        <li><b>Free to play:</b> no account, no download, works on phone and desktop.</li>
-        <li><b>Made in the open:</b> every version ships with notes on what changed.</li>
-      </ul>
-      <div class="cta"><a class="btn primary" href="https://kr0n7.github.io/sail/">Play Sailmaniac</a></div>
+      <p class="sub">The one exhibit you can touch. Read the wind, trim the sail and beat the fleet around the marks of the Mar Menor. Free to play, no account, no download, on phone and desktop.</p>
+      <a class="read" href="https://kr0n7.github.io/sail/">Play Sailmaniac</a>
+      <a class="read ghost" href="posts/sailmaniac-lateen-sail.html">About the piece</a>
     </div>
   </div>
 </section>
 
-<section id="shop">
-  <div class="wrap">
-    <p class="kicker">SHOP</p>
-    <h2>Original art, printed properly</h2>
-    <p class="sub">Only original and licensed homebrew art is sold here. Commercial NES covers stay in the catalogue where they belong: documented, not merchandised.</p>
-    <div class="shop-grid">
-      <article class="product">
-        <img src="assets/tee-mockup.jpg" alt="8bitfans logo t-shirt">
-        <div class="body"><p class="tag">Original design · 2018</p><h3>8bitfans loading stripes tee</h3><p>The original 8bitfans mark on black: LOAD "" and the cyan loading stripes of a ZX Spectrum tape. Designed years before this site existed.</p></div>
-      </article>
-      <article class="product">
-        <img src="assets/sailmaniac-box.webp" alt="Sailmaniac black box print">
-        <div class="body"><p class="tag">Original art</p><h3>Sailmaniac black box print</h3><p>The Sailmaniac cover as an 8-bit black box, printed as a poster. Art made for the game, licensed by its author: us.</p></div>
-      </article>
-      <article class="product">
-        <img src="assets/sailmaniac-neon.webp" alt="Sailmaniac neon print">
-        <div class="body"><p class="tag">Original art</p><h3>Sailmaniac neon print</h3><p>The neon variant of the Sailmaniac cover. Same regatta, after dark.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about-grid">
+<section id="archive">
+  <div class="wrap archive">
     <div>
-      <p class="kicker">ABOUT</p>
-      <h2>An archive first, a shop second</h2>
-      <p>8bitfans started as a logo on a t-shirt: <b>LOAD ""</b>, the Spectrum rainbow and a pixel 8 built from loading stripes. The name sat in a drawer for years while the collection grew. This site is where it lands.</p>
-      <p>The catalogue documents the <b>European PAL NES library</b>: 412 titles, original box art, and loose prices tracked against the market. Behind it sits a wider archive of <b>685 original covers</b>. Sailmaniac is the other half of the project: instead of only preserving 8-bit games, we build one.</p>
-      <p>Follow along on <a href="https://x.com/8bitfans">X at @8bitfans</a>: catalogue additions, Sailmaniac updates and new prints, twice a week and no noise.</p>
+      <p class="kicker">THE ARCHIVE ROOM</p>
+      <h2>The catalogue lives here now</h2>
+      <p class="sub">Behind the galleries sits the reference archive: <b>412 PAL NES titles</b> with current loose prices and box art where we hold it, drawn from a wider archive of <b>685 covers</b>. It is a tool for looking things up, kept in its own room so the museum can be a museum.</p>
+      <a class="read ghost" href="catalogue.html">Enter the archive room</a>
     </div>
-    <div class="logo-card">
-      <img src="assets/logo-full.png" alt="Original 8bitfans logo" width="300">
-      <p class="cap">The original mark: LOAD "" Program: 8bitfans, ZX Spectrum rainbow, loading-stripe 8.</p>
+    <div class="cover-strip" aria-hidden="true">
+      <img src="assets/covers/super-mario-bros-3.webp" alt="" loading="lazy">
+      <img src="assets/covers/probotector.webp" alt="" loading="lazy">
+      <img src="assets/covers/shadow-warriors.webp" alt="" loading="lazy">
+      <img src="assets/covers/kirby-s-adventure.webp" alt="" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <p class="kicker">ABOUT THE MUSEUM</p>
+    <h2>Collected slowly, written piece by piece</h2>
+    <p>8bitfans began as a logo: <b>LOAD ""</b>, the Spectrum rainbow and a pixel 8 built from loading stripes. The name waited in a drawer while the shelves filled. This site is where it lands, as a museum rather than a shop window: each piece earns its place with a story, a date and a reason to look twice.</p>
+    <p>Commercial box art is shown for documentation and never sold. What is sold, in the art and objects room, is original and licensed homebrew work only.</p>
+    <p>New exhibits are announced on <a href="https://x.com/8bitfans">X at @8bitfans</a>, twice a week and no noise.</p>
   </div>
 </section>
 </main>
@@ -257,65 +172,22 @@ footer a:hover{color:var(--cyan-soft)}
 <footer>
   <div class="wrap cols">
     <span class="zx">8bitfans · LOAD "" Program: 8bitfans</span>
-    <span>
-      <a href="#catalogue">Catalogue</a> · <a href="#sailmaniac">Sailmaniac</a> · <a href="#shop">Shop</a> · <a href="https://x.com/8bitfans">X</a>
-    </span>
-    <span>Box art shown for documentation. Prices are loose-cartridge market references in euros.</span>
+    <span><a href="#latest">Latest</a> · <a href="#galleries">Galleries</a> · <a href="catalogue.html">Archive room</a> · <a href="https://x.com/8bitfans">X</a></span>
+    <span>Box art shown for documentation.</span>
   </div>
 </footer>
 
 <script>
-var PICKS=[
- {t:"Super Mario Bros. 3",y:1988,g:"Platformer",img:"assets/covers/super-mario-bros-3.webp",d:"Eight worlds, frog suits and a raccoon tail. For many, the ceiling of the NES."},
- {t:"The Legend of Zelda",y:1986,g:"Adventure",img:"assets/covers/legend-of-zelda.webp",d:"An open Hyrule with no hand-holding: find the Triforce, rescue Zelda."},
- {t:"Metroid",y:1986,g:"Adventure",img:"assets/covers/metroid.webp",d:"Samus alone on Zebes against the Space Pirates and the Metroids."},
- {t:"Castlevania",y:1986,g:"Action",img:"assets/covers/castlevania.webp",d:"Simon Belmont whips his way through Dracula's castle, floor by floor."},
- {t:"Mega Man 2",y:1988,g:"Platformer",img:"assets/covers/mega-man-2.webp",d:"Eight Robot Masters, and every weapon you steal rewrites the rest of the game."},
- {t:"Probotector",y:1990,g:"Action · PAL name",img:"assets/covers/probotector.webp",d:"Contra in Europe: robots instead of commandos, same 30-lives code."},
- {t:"Tetris",y:1989,g:"Puzzle",img:"assets/covers/tetris.webp",d:"Falling tetrominoes, rising speed. Simple, and eternal."},
- {t:"DuckTales",y:1989,g:"Platformer",img:"assets/covers/duck-tales.webp",d:"Scrooge pogo-canes around the world after five treasures."},
- {t:"Battletoads",y:1991,g:"Action",img:"assets/covers/battletoads.webp",d:"Rare's toads in one of the hardest NES games ever shipped. The bike level still hurts."},
- {t:"Bubble Bobble",y:1988,g:"Platformer",img:"assets/covers/bubble-bobble.webp",d:"Bub and Bob trap enemies in bubbles across 100 single-screen levels."},
- {t:"Shadow Warriors",y:1989,g:"Action · PAL name",img:"assets/covers/shadow-warriors.webp",d:"Ninja Gaiden in Europe: Ryu's revenge, told with cutscenes that changed game storytelling."},
- {t:"Gradius",y:1986,g:"Shoot 'em up",img:"assets/covers/gradius.webp",d:"The Vic Viper against the Bacterion empire. Destroy the core."},
- {t:"Balloon Fight",y:1985,g:"Arcade",img:"assets/covers/balloon-fight.webp",d:"Pop their balloons before they pop yours. Mind the fish."},
- {t:"Ice Climber",y:1985,g:"Platformer",img:"assets/covers/ice-climber.webp",d:"Popo and Nana hammer up 32 frozen mountains to recover the vegetables."},
- {t:"Kirby's Adventure",y:1993,g:"Platformer",img:"assets/covers/kirby-s-adventure.webp",d:"Kirby swallows enemies and copies their powers to restore Dream Land's dreams."},
- {t:"Double Dragon",y:1988,g:"Action",img:"assets/covers/double-dragon.webp",d:"Billy and Jimmy Lee fight through the city to rescue Marian."}
-];
-document.getElementById('shelf').innerHTML=PICKS.map(function(p){
-  return '<article class="pick"><img loading="lazy" src="'+p.img+'" alt="'+p.t+' box art"><div class="body"><h3>'+p.t+'</h3><p class="meta">'+p.y+' · '+p.g+'</p><p>'+p.d+'</p></div></article>';
-}).join('');
-
-var ALL=[],shown=0,PAGE=60;
-var grid=document.getElementById('grid'),count=document.getElementById('count'),more=document.getElementById('more');
-function fmt(eur){return eur?('€'+eur.toFixed(2).replace('.',',')):'price n/a'}
-function card(c){
-  var img=c.img?'<img loading="lazy" src="'+c.img+'" alt="'+c.t.replace(/"/g,'')+' box art">':'<div class="nocover">NO COVER<br>ON FILE</div>';
-  return '<article class="card">'+img+'<div class="body"><h3>'+c.t+'</h3><p class="price'+(c.eur?'':' none')+'">'+fmt(c.eur)+' loose</p></div></article>';
+var buttons=document.querySelectorAll('.filters button');
+var posts=document.querySelectorAll('#posts .post');
+function filter(name){
+  buttons.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.filter===name ? 'true' : 'false')});
+  posts.forEach(function(p){p.style.display=(name==='all'||p.dataset.gallery===name)?'':'none'});
 }
-function current(){
-  var q=document.getElementById('q').value.trim().toLowerCase();
-  var sort=document.getElementById('sort').value;
-  var list=ALL.filter(function(c){return !q||c.t.toLowerCase().indexOf(q)>-1});
-  if(sort==='price-desc')list.sort(function(a,b){return (b.eur||0)-(a.eur||0)});
-  else if(sort==='price-asc')list.sort(function(a,b){return (a.eur||99999)-(b.eur||99999)});
-  else list.sort(function(a,b){return a.t.localeCompare(b.t)});
-  return list;
-}
-function render(reset){
-  var list=current();
-  if(reset)shown=0;
-  shown=Math.min(shown+PAGE,list.length);
-  grid.innerHTML=list.slice(0,shown).map(card).join('')||'<p class="sub">No titles match that search.</p>';
-  count.textContent=list.length+' titles';
-  more.style.display=shown<list.length?'block':'none';
-  more.textContent='Show more ('+(list.length-shown)+' remaining)';
-}
-more.addEventListener('click',function(){render(false)});
-document.getElementById('q').addEventListener('input',function(){render(true)});
-document.getElementById('sort').addEventListener('change',function(){render(true)});
-fetch('catalog.json').then(function(r){return r.json()}).then(function(d){ALL=d;render(true)});
+buttons.forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.filter)})});
+document.querySelectorAll('[data-goto]').forEach(function(a){
+  a.addEventListener('click',function(){filter(a.dataset.goto)});
+});
 </script>
 </body>
 </html>
