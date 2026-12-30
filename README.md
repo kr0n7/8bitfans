@@ -1,6 +1,6 @@
 # 8bitfans
 
-A museum-blog of the 8-bit era: exhibits and posts from the PAL NES, the ZX Spectrum and homebrew, with the PAL catalogue kept as a secondary archive room.
+PAL NES, ZX Spectrum, homebrew and original art since 2013. Posts and galleries, with the PAL catalogue as a secondary archive.
 
 Live at https://8bitfans.com (GitHub Pages, branch `main`, root).
 
