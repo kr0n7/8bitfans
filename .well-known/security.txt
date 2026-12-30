@@ -1,0 +1,4 @@
+Contact: https://x.com/8bitfans
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, es
+Canonical: https://8bitfans.com/.well-known/security.txt

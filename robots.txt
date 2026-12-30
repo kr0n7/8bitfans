@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://8bitfans.com/sitemap.xml

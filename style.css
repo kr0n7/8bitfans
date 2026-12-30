@@ -118,3 +118,5 @@ select{background:var(--panel);border:1px solid var(--line);color:var(--ink);bor
 .masthead-logo{display:block;width:min(640px,100%);margin:0 auto}
 .masthead-logo img{width:100%;height:auto;image-rendering:pixelated}
 @media (max-width:860px){.masthead{padding:20px 0 16px}nav.main{margin:0 auto}}
+
+.plaque-wrap{margin-top:26px}
